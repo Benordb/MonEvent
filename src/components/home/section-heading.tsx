@@ -3,6 +3,7 @@ type SectionHeadingProps = {
   title: string;
   description?: string;
   align?: "left" | "center";
+  index?: string;
 };
 
 export function SectionHeading({
@@ -10,6 +11,7 @@ export function SectionHeading({
   title,
   description,
   align = "left",
+  index,
 }: SectionHeadingProps) {
   const alignment =
     align === "center"
@@ -18,10 +20,19 @@ export function SectionHeading({
 
   return (
     <div className={alignment}>
-      <p className="text-xs font-medium uppercase tracking-[0.32em] text-muted">
-        {eyebrow}
-      </p>
-      <h2 className="mt-4 font-display text-4xl leading-none tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+      <div
+        className={[
+          "flex items-center gap-3 text-xs font-medium uppercase tracking-[0.32em] text-muted",
+          align === "center" ? "justify-center" : "",
+        ].join(" ")}
+      >
+        {index ? (
+          <span className="editorial-index text-accent">{index}</span>
+        ) : null}
+        <span className="h-px w-8 bg-line" aria-hidden="true" />
+        <p>{eyebrow}</p>
+      </div>
+      <h2 className="mt-5 text-balance font-display text-4xl leading-[0.98] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
         {title}
       </h2>
       {description ? (

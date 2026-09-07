@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f4f6;
+  --background: #f4f5f7;
   --foreground: #111418;
   --muted: #6b7280;
-  --surface: rgba(255, 255, 255, 0.78);
+  --surface: rgba(255, 255, 255, 0.8);
   --surface-strong: #ffffff;
   --line: rgba(17, 20, 24, 0.1);
   --accent: #4f6bff;
-  --accent-strong: #2f4eff;
-  --accent-soft: rgba(79, 107, 255, 0.1);
+  --accent-strong: #3a52e0;
+  --accent-soft: rgba(79, 107, 255, 0.12);
   --dark-surface: #111418;
 }
 
@@ -25,7 +25,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-dark-surface: var(--dark-surface);
   --font-sans: var(--font-manrope), "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-display: var(--font-manrope), "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
 * {
@@ -34,10 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.96), transparent 28%),
-    radial-gradient(circle at right center, rgba(79, 107, 255, 0.16), transparent 34%),
-    var(--background);
+  background: var(--background);
 }
 
 body {
@@ -63,7 +60,7 @@ img {
 }
 
 ::selection {
-  background: rgba(23, 23, 23, 0.12);
+  background: rgba(79, 107, 255, 0.22);
 }
 
 .full-bleed {
@@ -74,7 +71,7 @@ img {
 }
 
 .image-frame {
-  background: #e7ebf4;
+  background: #e8eaef;
 }
 
 .gallery-scroll {
@@ -91,6 +88,15 @@ img {
     linear-gradient(rgba(17, 20, 24, 0.06) 1px, transparent 1px),
     linear-gradient(90deg, rgba(17, 20, 24, 0.06) 1px, transparent 1px);
   background-size: 36px 36px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.editorial-index {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "ss02";
 }
 
 @media (prefers-reduced-motion: reduce) {

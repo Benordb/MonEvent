@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Fraunces } from "next/font/google";
 import "./globals.css";
 
 const manrope = localFont({
@@ -8,17 +9,24 @@ const manrope = localFont({
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+  axes: ["opsz", "SOFT"],
+});
+
 export const metadata: Metadata = {
-  title: "Selene House | Landing Workbench",
+  title: "Selene House | Эвент менежмент",
   description:
-    "Шинэ landing page-ийг section-by-section хөгжүүлэхэд зориулсан Selene House workbench.",
+    "Selene House — таны онцгой мөч бүрийг санаа зовнилгүйгээр зохион байгуулж, мартагдашгүй дурсамж болгон үлдээх эвент менежментийн студи.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="mn"
-      className={`${manrope.variable} h-full scroll-smooth antialiased`}
+      className={`${manrope.variable} ${fraunces.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-background text-foreground">
         {children}

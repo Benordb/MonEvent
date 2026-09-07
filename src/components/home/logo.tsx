@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type LogoProps = {
   compact?: boolean;
   inverted?: boolean;
@@ -6,34 +8,30 @@ type LogoProps = {
 export function Logo({ compact = false, inverted = false }: LogoProps) {
   return (
     <div className="flex items-center gap-3">
-      <div
-        className={[
-          "flex h-11 w-11 items-center justify-center rounded-full border text-xs font-semibold tracking-[0.28em]",
-          inverted
-            ? "border-white/20 bg-white/10 text-white"
-            : "border-line bg-white/70 text-foreground",
-        ].join(" ")}
-      >
-        SH
-      </div>
-
-      <div className="flex flex-col">
+      <Image
+        src={inverted ? "/logo/black-logo.png" : "/logo/transparent.png"}
+        alt="Selene House"
+        width={140}
+        height={52}
+        priority
+        className={compact ? "h-7 w-auto" : "h-8 w-auto sm:h-9"}
+      />
+      <div className="hidden flex-col sm:flex">
         <span
           className={[
-            "text-[0.68rem] uppercase tracking-[0.34em]",
-            inverted ? "text-white/70" : "text-muted",
-          ].join(" ")}
-        >
-          Түр wordmark
-        </span>
-        <span
-          className={[
-            "font-medium tracking-[0.22em]",
-            compact ? "text-sm" : "text-base",
+            "font-display text-sm italic tracking-tight",
             inverted ? "text-white" : "text-foreground",
           ].join(" ")}
         >
-          SELENE HOUSE
+          Selene House
+        </span>
+        <span
+          className={[
+            "text-[0.62rem] uppercase tracking-[0.3em]",
+            inverted ? "text-white/55" : "text-muted",
+          ].join(" ")}
+        >
+          Эвент студи
         </span>
       </div>
     </div>
