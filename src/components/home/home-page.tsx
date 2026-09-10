@@ -107,7 +107,7 @@ export function HomePage() {
             </h1>
 
             <p className="mt-7 max-w-2xl text-base leading-8 text-muted sm:text-lg">
-              Selene House нь завгүй хүмүүсийн үнэ цэнтэй мөч бүрийг санаа
+              Benord House нь завгүй хүмүүсийн үнэ цэнтэй мөч бүрийг санаа
               зовнилгүйгээр төгс зохион байгуулах зорилготой эвент менежментийн
               үйлчилгээний түр танилцуулга юм. Бид хувийн болон гэр бүлийн арга
               хэмжээг хүсэл, төсөвт нийцүүлэн бүтээлчээр төлөвлөж, эхнээс нь
@@ -223,9 +223,7 @@ export function HomePage() {
                 {...reveal(index * 0.08)}
                 whileHover={reduceMotion ? undefined : { y: -6 }}
                 transition={
-                  reduceMotion
-                    ? undefined
-                    : { duration: 0.3, ease: easing }
+                  reduceMotion ? undefined : { duration: 0.3, ease: easing }
                 }
               >
                 <div className="image-frame overflow-hidden rounded-[1.5rem]">
@@ -256,7 +254,10 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="services" className="border-t border-line/80 py-20 sm:py-28">
+        <section
+          id="services"
+          className="border-t border-line/80 py-20 sm:py-28"
+        >
           <motion.div {...reveal()}>
             <SectionHeading
               eyebrow="Үйлчилгээ"
@@ -442,9 +443,7 @@ export function HomePage() {
                   {...reveal(index * 0.05)}
                   whileHover={reduceMotion ? undefined : { y: -6 }}
                   transition={
-                    reduceMotion
-                      ? undefined
-                      : { duration: 0.3, ease: easing }
+                    reduceMotion ? undefined : { duration: 0.3, ease: easing }
                   }
                 >
                   <div className="image-frame overflow-hidden rounded-[1.5rem]">
@@ -538,7 +537,8 @@ export function HomePage() {
               Холбоо барих
             </p>
             <h2 className="mt-5 max-w-4xl font-display text-[2.6rem] leading-[0.92] tracking-[-0.05em] text-foreground sm:text-[4rem] lg:text-[5.5rem]">
-              Арга хэмжээний талаар зөвлөгөө авах, үнийн санал хүсэх бол бидэнтэй холбогдоно уу.
+              Арга хэмжээний талаар зөвлөгөө авах, үнийн санал хүсэх бол
+              бидэнтэй холбогдоно уу.
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
               Таны онцгой мөчийг бидэнд даатгаарай. Бид бүх дэлгэрэнгүй

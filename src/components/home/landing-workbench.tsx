@@ -437,7 +437,7 @@ function HeroVisual({ className = "" }: { className?: string }) {
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.05),transparent_45%,rgba(17,20,24,0.12))]" />
       <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-full border border-white/25 bg-black/25 px-4 py-2.5 text-white backdrop-blur-md">
-        <span className="font-display text-sm italic">Selene House</span>
+        <span className="font-display text-sm italic">Benord House</span>
         <span className="editorial-index text-[0.65rem] uppercase tracking-[0.28em] text-white/70">
           Est. 2024
         </span>
@@ -1458,7 +1458,7 @@ export function LandingWorkbench() {
             </div>
           </div>
           <p className="mt-16 text-xs font-medium tracking-[0.08em] text-muted">
-            © 2026 Selene House
+            © 2026 Benord House
           </p>
         </footer>
       </div>

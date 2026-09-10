@@ -10,7 +10,7 @@ export function Logo({ compact = false, inverted = false }: LogoProps) {
     <div className="flex items-center gap-3">
       <Image
         src={inverted ? "/logo/black-logo.png" : "/logo/transparent.png"}
-        alt="Selene House"
+        alt="Benord House"
         width={140}
         height={52}
         priority
@@ -23,7 +23,7 @@ export function Logo({ compact = false, inverted = false }: LogoProps) {
             inverted ? "text-white" : "text-foreground",
           ].join(" ")}
         >
-          Selene House
+          Benord House
         </span>
         <span
           className={[

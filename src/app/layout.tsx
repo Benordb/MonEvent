@@ -17,9 +17,9 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "Selene House | Эвент менежмент",
+  title: "Benord House | Эвент менежмент",
   description:
-    "Selene House — таны онцгой мөч бүрийг санаа зовнилгүйгээр зохион байгуулж, мартагдашгүй дурсамж болгон үлдээх эвент менежментийн студи.",
+    "Benord House — таны онцгой мөч бүрийг санаа зовнилгүйгээр зохион байгуулж, мартагдашгүй дурсамж болгон үлдээх эвент менежментийн студи.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

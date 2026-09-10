@@ -1,10 +1,10 @@
 export const brand = {
-  name: "Selene House",
-  wordmark: "SELENE HOUSE",
-  mark: "SH",
+  name: "Benord House",
+  wordmark: "BENORD HOUSE",
+  mark: "BH",
   description:
     "Үнэ цэнтэй мөч бүрийг санаа зовнилгүйгээр зохион байгуулж, аз жаргалтай дурсамж болгон үлдээхэд зориулагдсан түр wordmark бүхий эвент менежментийн танилцуулга.",
-  email: "info@selenehouse.mn",
+  email: "info@benordhouse.mn",
   phone: "+976 0000 0000",
   location: "Улаанбаатар, Монгол",
 };
@@ -104,7 +104,7 @@ export const statistics = [
 
 export const testimonial = {
   quote: "Итгэлийг тань дааж, дурсамжийг тань бүтээнэ.",
-  author: "Selene House",
+  author: "Benord House",
   role: "Брэндийн амлалт",
 };
 
