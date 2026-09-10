@@ -11,6 +11,12 @@
   --accent-strong: #3a52e0;
   --accent-soft: rgba(79, 107, 255, 0.12);
   --dark-surface: #111418;
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--background);
 }
 
 @theme inline {

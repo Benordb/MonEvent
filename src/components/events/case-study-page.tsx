@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import { Logo } from "@/components/home/logo";
+import { PageIntro } from "@/components/home/page-intro";
 import { caseStudies, type CaseStudy } from "@/data/case-studies";
 
 const easeCurve = [0.16, 1, 0.3, 1] as const;
@@ -23,6 +24,7 @@ export function CaseStudyPage({ caseStudy }: { caseStudy: CaseStudy }) {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <PageIntro />
       <div className="mx-auto max-w-[92rem] px-5 pb-20 pt-5 sm:px-8 lg:px-10">
         <motion.header
           className="sticky top-4 z-40 flex items-center justify-between gap-4 rounded-full border border-line/70 bg-white/80 px-4 py-3 shadow-[0_18px_50px_rgba(17,20,24,0.06)] backdrop-blur-xl sm:px-6"

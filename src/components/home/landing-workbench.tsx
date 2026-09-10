@@ -20,6 +20,7 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { Logo } from "./logo";
+import { PageIntro } from "./page-intro";
 import { caseStudies } from "@/data/case-studies";
 
 const locationOptions = ["Бүгд", "Гэрийн орчин", "Танхим", "Rooftop"];
@@ -31,6 +32,43 @@ const budgetOptions = [
   "15-30 сая",
   "30 сая+",
 ];
+
+const extraEventGroups = [
+  {
+    group: "Нийгмийн & зугаа цэнгэл",
+    items: [
+      "Жижиг концерт / live music",
+      "DJ party / тематик үдэшлэг",
+      "Movie night",
+      "Quiz / trivia night",
+      "Gaming tournament",
+      "Outdoor picnic / аяллын эвент",
+    ],
+  },
+  {
+    group: "Урлаг, сургалт & workshop",
+    items: [
+      "Бүжгийн workshop",
+      "Wine & paint / Art night",
+      "Хоол хийх сургалт, workshop",
+      "Гар урлалын workshop",
+      "Makeup / beauty workshop",
+      "Fashion styling / хувцасны солилцоо",
+      "Photo walk / зураг авалтын эвент",
+      "Сэдэвт сургалт, masterclass",
+    ],
+  },
+  {
+    group: "Эрүүл мэнд & спорт",
+    items: ["Yoga, wellness өдөрлөг", "Гүйлт, спортын challenge"],
+  },
+  {
+    group: "Бизнес",
+    items: ["Networking / бизнес уулзалт"],
+  },
+];
+
+const extraEventTypes = extraEventGroups.flatMap((group) => group.items);
 
 const categories = [
   {
@@ -229,7 +267,13 @@ const consultationQuestions = [
     id: "eventType",
     title: "Ямар төрлийн event төлөвлөж байна вэ?",
     type: "single" as const,
-    options: ["Төрсөн өдөр", "Хурим", "Байгууллагын event", "Төгсөлт"],
+    options: [
+      "Төрсөн өдөр",
+      "Хурим",
+      "Байгууллагын event",
+      "Төгсөлт",
+      ...extraEventTypes,
+    ],
   },
   {
     id: "timeframe",
@@ -377,43 +421,6 @@ function CursorFollower() {
         transition={{ duration: 0.25, ease: easeCurve }}
       />
     </motion.div>
-  );
-}
-
-function PageIntro() {
-  const reduceMotion = useReducedMotion();
-  const [show, setShow] = useState(true);
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const timeout = setTimeout(() => setShow(false), 900);
-    return () => clearTimeout(timeout);
-  }, [reduceMotion]);
-
-  if (reduceMotion) return null;
-
-  return (
-    <AnimatePresence>
-      {show ? (
-        <motion.div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-dark-surface"
-          initial={{ opacity: 1 }}
-          exit={{
-            clipPath: "inset(0 0 100% 0)",
-            transition: { duration: 0.7, ease: easeCurve },
-          }}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: easeCurve }}
-          >
-            <Logo inverted />
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
   );
 }
 
@@ -869,10 +876,10 @@ function ServiceReveal() {
   );
 }
 
-function InquiryControls() {
+function InquiryControls({ initialEventType }: { initialEventType?: string }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string | string[]>>({
-    eventType: "Хурим",
+    eventType: initialEventType ?? "Хурим",
     timeframe: "1-3 сарын дотор",
     guestCount: "30-80",
     venueStatus: "Зөвлөгөө хэрэгтэй",
@@ -1167,6 +1174,14 @@ export function LandingWorkbench() {
   const [ctaActive, setCtaActive] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [selectedEventType, setSelectedEventType] = useState<string | undefined>(
+    undefined,
+  );
+
+  function handleExtraEventTypeClick(eventType: string) {
+    setSelectedEventType(eventType);
+    document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" });
+  }
   const ctaGlow = useMotionTemplate`radial-gradient(circle at 20% 10%, rgba(79,107,255,${ctaActive ? 0.26 : 0.09}), transparent 32%), linear-gradient(180deg, rgba(17,20,24,1), rgba(9,11,15,1))`;
 
   useEffect(() => {
@@ -1403,6 +1418,39 @@ export function LandingWorkbench() {
           <div className="mt-10">
             <CategoryExplorer />
           </div>
+
+          <motion.div variants={item} className="mt-14 border-t border-line/70 pt-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                Мөн зохион байгуулдаг event төрлүүд
+              </p>
+              <p className="text-xs text-muted">
+                Сонголтоо дарж шууд зөвлөгөө хүсэх хэсэг рүү очно
+              </p>
+            </div>
+
+            <div className="mt-6 space-y-6">
+              {extraEventGroups.map((group) => (
+                <div key={group.group}>
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-muted/70">
+                    {group.group}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {group.items.map((eventType) => (
+                      <button
+                        key={eventType}
+                        type="button"
+                        onClick={() => handleExtraEventTypeClick(eventType)}
+                        className="group rounded-full border border-line/80 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-white hover:shadow-[0_8px_20px_-8px_rgba(79,107,255,0.55)]"
+                      >
+                        {eventType}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </RevealSection>
 
         <RevealSection
@@ -1622,7 +1670,10 @@ export function LandingWorkbench() {
             </motion.p>
 
             <motion.div variants={item} className="mt-8">
-              <InquiryControls />
+              <InquiryControls
+                key={selectedEventType ?? "default"}
+                initialEventType={selectedEventType}
+              />
             </motion.div>
 
             <motion.div variants={item} className="mt-8">
