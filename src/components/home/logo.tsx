@@ -9,7 +9,7 @@ export function Logo({ compact = false, inverted = false }: LogoProps) {
   return (
     <div className="flex items-center gap-3">
       <Image
-        src={inverted ? "/logo/black-logo.png" : "/logo/transparent.png"}
+        src={inverted ? "/logo/transparent-white.png" : "/logo/transparent.png"}
         alt="Benord House"
         width={140}
         height={52}

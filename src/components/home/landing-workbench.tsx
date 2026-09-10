@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -19,6 +20,17 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { Logo } from "./logo";
+import { caseStudies } from "@/data/case-studies";
+
+const locationOptions = ["Бүгд", "Гэрийн орчин", "Танхим", "Rooftop"];
+
+const budgetOptions = [
+  "Бүгд",
+  "5 сая хүртэл",
+  "5-15 сая",
+  "15-30 сая",
+  "30 сая+",
+];
 
 const categories = [
   {
@@ -26,50 +38,84 @@ const categories = [
     title: "Төрсөн өдөр",
     subtitle: "Таны хэв маягийг илэрхийлэх онцгой үдэш.",
     image: "/images/dinner-editorial.jpg",
+    location: "Гэрийн орчин",
+    budget: "5 сая хүртэл",
   },
   {
     index: "02",
     title: "Хурим",
     subtitle: "Амьдралын хамгийн нандин өдрийг хүссэнээр тань.",
     image: "/images/dinner-detail.jpg",
+    location: "Танхим",
+    budget: "15-30 сая",
   },
   {
     index: "03",
     title: "Байгууллагын арга хэмжээ",
     subtitle: "Баг, хамт олон, харилцагчдад зориулсан мэргэжлийн event.",
     image: "/images/corporate-stage.jpg",
+    location: "Танхим",
+    budget: "30 сая+",
   },
   {
     index: "04",
     title: "Хүүхдийн баяр",
     subtitle: "Бяцхан зочдод зориулсан өнгөлөг, хөгжилтэй мөчүүд.",
     image: "/images/graduation.jpg",
+    location: "Гэрийн орчин",
+    budget: "5-15 сая",
   },
   {
     index: "05",
     title: "Private Event",
     subtitle: "Таны хүссэн хүрээнд, таны хүссэн мэдрэмжээр.",
     image: "/images/corporate-audience.jpg",
+    location: "Rooftop",
+    budget: "5-15 сая",
   },
 ];
 
-const showcaseSlides = [
+const testimonials = [
   {
-    title: "Оройн зоогийн уур амьсгал",
-    copy: "Урт ширээний зохиомж, зөөлөн гэрэлтүүлэг, зочдын урсгал бүгд дулаан мэдрэмжид зориулан төлөвлөгдөнө.",
-    image: "/images/dinner-editorial.jpg",
+    name: "Б. Ариунзаяа",
+    eventType: "Хурим",
+    quote:
+      "Манай хуримын өдрийг хамгийн жижиг деталь хүртэл төгс төлөвлөж өгсөн. Бид зөвхөн зочидтойгоо цагийг өнгөрөөх л үлдсэн.",
+    rating: 5,
   },
   {
-    title: "Ёслолын хэмнэл",
-    copy: "Агшин бүрийг тайван шилжилт, төвлөрсөн гол visual-тэйгээр уялдуулан зохион байгуулна.",
-    image: "/images/dinner-detail.jpg",
+    name: "Т. Ганбаяр",
+    eventType: "Байгууллагын арга хэмжээ",
+    quote:
+      "Компанийн шинэ жилийн баярыг маш мэргэжлийн түвшинд зохион байгуулж өгсөнд баярлалаа. Цаг баримталсан, дэг журамтай ажилласан.",
+    rating: 5,
   },
   {
-    title: "Тайзны илэрхийлэл",
-    copy: "Тайзны зохион байгуулалт, зочны үйлчилгээ, камерын мэдрэмжтэй продакшны хэмнэл нэг цэгт нийцнэ.",
-    image: "/images/corporate-audience.jpg",
+    name: "Н. Сарангэрэл",
+    eventType: "Төрсөн өдөр",
+    quote:
+      "Хүүхдийнхээ төрсөн өдрийг маш дулаан, санаанд нийцсэн байдлаар бэлдэж өгсөнд маш их баярласан.",
+    rating: 5,
+  },
+  {
+    name: "Ц. Мөнхбат",
+    eventType: "Private Event",
+    quote:
+      "Хамгийн жижиг детальд хүртэл анхаарал тавьж ажилладаг баг. Дараагийн event-дээ бас эргэж хандана.",
+    rating: 4.8,
+  },
+  {
+    name: "Э. Хулан",
+    eventType: "Төгсөлт",
+    quote:
+      "Төгсөлтийн баярыг маш өвөрмөц, дурсамжтай болгож өгсөнд талархаж байна. Бүх зочид маш их сэтгэл хангалуун байсан.",
+    rating: 5,
   },
 ];
+
+const averageRating =
+  testimonials.reduce((sum, entry) => sum + entry.rating, 0) /
+  testimonials.length;
 
 const serviceVisuals = [
   {
@@ -127,6 +173,29 @@ const processSteps = [
     title: "Мөчөө мэдэр",
     description:
       "Та зочидтойгоо цагийг өнгөрөө. Зохион байгуулалтыг бидэнд үлдээгээрэй.",
+  },
+];
+
+const guarantees = [
+  {
+    title: "Гэрээт баталгаа",
+    description:
+      "Үйлчилгээний хүрээ, хугацаа, төлбөрийн нөхцөлийг тодорхой гэрээгээр баталгаажуулна.",
+  },
+  {
+    title: "Хамгаалагдсан урьдчилгаа",
+    description:
+      "Урьдчилгаа төлбөрийн зориулалт, зарцуулалтын явцыг танд ил тод харуулна.",
+  },
+  {
+    title: "Тодорхой буцаалтын нөхцөл",
+    description:
+      "Цуцлах, хойшлуулах тохиолдолд ямар нөхцөлөөр буцаалт хийхийг урьдчилан бичгээр тохирно.",
+  },
+  {
+    title: "24/7 дэмжлэг",
+    description:
+      "Төлөвлөлтийн эхнээс event өдөр хүртэл бид тантай байнга холбоотой ажиллана.",
   },
 ];
 
@@ -472,12 +541,7 @@ function TiltCard({
   title,
   subtitle,
   image,
-}: {
-  index: string;
-  title: string;
-  subtitle: string;
-  image: string;
-}) {
+}: (typeof categories)[number]) {
   const reduceMotion = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const rotateX = useMotionValue(0);
@@ -502,7 +566,11 @@ function TiltCard({
   return (
     <motion.article
       ref={ref}
-      variants={item}
+      layout
+      initial={{ opacity: 0, y: 24, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.25, ease: easeCurve } }}
+      viewport={{ once: true, amount: 0.25 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={
@@ -544,6 +612,171 @@ function TiltCard({
         <h3 className="mt-3 font-display text-2xl italic leading-tight tracking-tight text-foreground">
           {title}
         </h3>
+      </div>
+    </motion.article>
+  );
+}
+
+function FilterPillGroup({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: string[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <span className="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-muted">
+        {label}
+      </span>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option) => {
+          const active = option === value;
+
+          return (
+            <button
+              key={option}
+              type="button"
+              onClick={() => onChange(option)}
+              aria-pressed={active}
+              className={[
+                "relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-200",
+                active ? "text-white" : "text-muted hover:text-foreground",
+              ].join(" ")}
+            >
+              {active ? (
+                <motion.span
+                  layoutId={`pill-${label}`}
+                  className="absolute inset-0 rounded-full bg-accent"
+                  transition={{ duration: 0.3, ease: easeCurve }}
+                />
+              ) : (
+                <span className="absolute inset-0 rounded-full border border-line/80" />
+              )}
+              <span className="relative">{option}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function CategoryExplorer() {
+  const [location, setLocation] = useState("Бүгд");
+  const [budget, setBudget] = useState("Бүгд");
+
+  const filtered = categories.filter((category) => {
+    const matchLocation = location === "Бүгд" || category.location === location;
+    const matchBudget = budget === "Бүгд" || category.budget === budget;
+    return matchLocation && matchBudget;
+  });
+
+  return (
+    <div>
+      <div className="flex flex-col gap-4 rounded-[1.4rem] border border-line/70 bg-white/60 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <FilterPillGroup
+          label="Байршил"
+          options={locationOptions}
+          value={location}
+          onChange={setLocation}
+        />
+        <FilterPillGroup
+          label="Төсөв"
+          options={budgetOptions}
+          value={budget}
+          onChange={setBudget}
+        />
+      </div>
+
+      <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+        <AnimatePresence mode="popLayout">
+          {filtered.length ? (
+            filtered.map((category) => (
+              <TiltCard key={category.title} {...category} />
+            ))
+          ) : (
+            <motion.p
+              key="empty"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="col-span-full py-14 text-center text-sm leading-7 text-muted"
+            >
+              Энэ шүүлтүүрт тохирох event төрөл алга байна. Өөр байршил, төсөв
+              сонгож үзнэ үү.
+            </motion.p>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </div>
+  );
+}
+
+function getInitials(name: string) {
+  return name
+    .replace(/[.,]/g, "")
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+function Stars({ rating }: { rating: number }) {
+  return (
+    <div className="flex items-center gap-0.5" aria-label={`${rating} / 5`}>
+      {Array.from({ length: 5 }).map((_, starIndex) => {
+        const fill = Math.min(1, Math.max(0, rating - starIndex));
+
+        return (
+          <span key={starIndex} className="relative text-sm leading-none text-line" aria-hidden="true">
+            ★
+            <span
+              className="absolute inset-0 overflow-hidden text-accent"
+              style={{ width: `${fill * 100}%` }}
+            >
+              ★
+            </span>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+function TestimonialCard({
+  name,
+  eventType,
+  quote,
+  rating,
+}: (typeof testimonials)[number]) {
+  return (
+    <motion.article
+      variants={item}
+      className="flex h-full flex-col rounded-[1.4rem] border border-line/70 bg-white/70 p-6 shadow-[0_18px_60px_rgba(17,20,24,0.06)]"
+    >
+      <Stars rating={rating} />
+      <p className="mt-5 flex-1 text-[0.95rem] leading-7 text-foreground">
+        “{quote}”
+      </p>
+      <div className="mt-6 flex items-center gap-3 border-t border-line/70 pt-5">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold tracking-tight text-accent">
+          {getInitials(name)}
+        </span>
+        <div>
+          <p className="text-sm font-semibold tracking-tight text-foreground">
+            {name}
+          </p>
+          <p className="text-xs uppercase tracking-[0.16em] text-muted">
+            {eventType}
+          </p>
+        </div>
       </div>
     </motion.article>
   );
@@ -992,6 +1225,13 @@ export function LandingWorkbench() {
                   ) : null}
                 </a>
               ))}
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1.5 text-accent transition-colors hover:bg-accent hover:text-white"
+              >
+                <span aria-hidden="true">✦</span>
+                Санаа
+              </Link>
             </div>
             <ActionButton
               href="#quote"
@@ -1065,6 +1305,21 @@ export function LandingWorkbench() {
                   →
                 </span>
               </a>
+            </motion.div>
+
+            <motion.div
+              variants={item}
+              className="mt-8 flex flex-wrap items-center gap-3"
+            >
+              <div className="flex items-center gap-2 rounded-full border border-line/70 bg-white/70 px-4 py-2">
+                <Stars rating={averageRating} />
+                <span className="text-sm font-semibold tracking-tight text-foreground">
+                  {averageRating.toFixed(1)}
+                </span>
+              </div>
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                128+ event · {testimonials.length}+ баталгаажсан сэтгэгдэл
+              </span>
             </motion.div>
 
             <motion.div
@@ -1145,14 +1400,9 @@ export function LandingWorkbench() {
             </h2>
           </motion.div>
 
-          <motion.div
-            variants={container}
-            className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-5"
-          >
-            {categories.map((category) => (
-              <TiltCard key={category.title} {...category} />
-            ))}
-          </motion.div>
+          <div className="mt-10">
+            <CategoryExplorer />
+          </div>
         </RevealSection>
 
         <RevealSection
@@ -1176,27 +1426,37 @@ export function LandingWorkbench() {
             className="gallery-scroll -mx-5 mt-10 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10"
           >
             <div className="flex w-max gap-5">
-              {showcaseSlides.map((slide) => (
-                <article
-                  key={slide.title}
-                  className="w-[88vw] snap-center overflow-hidden rounded-[1.6rem] border border-line/70 bg-white/70 p-3 shadow-[0_24px_80px_rgba(17,20,24,0.09)] sm:w-[46rem] lg:w-[58rem]"
+              {caseStudies.map((caseStudy) => (
+                <Link
+                  key={caseStudy.slug}
+                  href={`/events/${caseStudy.slug}`}
+                  className="group block w-[88vw] snap-center overflow-hidden rounded-[1.6rem] border border-line/70 bg-white/70 p-3 shadow-[0_24px_80px_rgba(17,20,24,0.09)] transition-shadow duration-300 hover:shadow-[0_30px_100px_rgba(17,20,24,0.14)] sm:w-[46rem] lg:w-[58rem]"
                 >
-                  <div className="overflow-hidden rounded-[1.2rem]">
+                  <div className="relative overflow-hidden rounded-[1.2rem]">
                     <div className="relative aspect-[16/10]">
                       <Image
-                        src={slide.image}
-                        alt={slide.title}
+                        src={caseStudy.coverImage}
+                        alt={caseStudy.title}
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         sizes="(min-width: 1024px) 58rem, 88vw"
                       />
                       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,20,24,0.02),rgba(17,20,24,0.34))]" />
                     </div>
+                    <span className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-foreground opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+                      Дэлгэрэнгүй
+                      <span aria-hidden="true">→</span>
+                    </span>
                   </div>
-                  <h3 className="px-2 pb-2 pt-5 font-display text-2xl italic tracking-tight text-foreground sm:text-3xl">
-                    {slide.title}
-                  </h3>
-                </article>
+                  <div className="flex items-baseline justify-between gap-4 px-2 pb-2 pt-5">
+                    <h3 className="font-display text-2xl italic tracking-tight text-foreground sm:text-3xl">
+                      {caseStudy.title}
+                    </h3>
+                    <span className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                      {caseStudy.category}
+                    </span>
+                  </div>
+                </Link>
               ))}
             </div>
           </motion.div>
@@ -1217,12 +1477,50 @@ export function LandingWorkbench() {
         </RevealSection>
 
         <RevealSection
+          id="testimonials"
+          className="border-t border-line/70 py-20 sm:py-24"
+        >
+          <motion.div
+            variants={item}
+            className="flex flex-wrap items-end justify-between gap-6"
+          >
+            <div className="max-w-3xl">
+              <p className="editorial-index text-xs font-semibold tracking-[0.14em] text-accent">
+                05 — ХЭРЭГЛЭГЧИЙН СЭТГЭГДЭЛ
+              </p>
+              <h2 className="mt-4 text-balance font-display text-4xl leading-none tracking-tight sm:text-5xl lg:text-6xl">
+                Бидний ажлыг захиалагчид ингэж тэмдэглэсэн.
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-3 rounded-full border border-line/70 bg-white/70 px-4 py-2.5">
+              <Stars rating={averageRating} />
+              <span className="text-sm font-semibold tracking-tight text-foreground">
+                {averageRating.toFixed(1)}
+              </span>
+              <span className="text-xs text-muted">
+                / {testimonials.length}+ сэтгэгдэл
+              </span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={container}
+            className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {testimonials.map((testimonial) => (
+              <TestimonialCard key={testimonial.name} {...testimonial} />
+            ))}
+          </motion.div>
+        </RevealSection>
+
+        <RevealSection
           id="process"
           className="border-t border-line/70 py-20 sm:py-24"
         >
           <motion.div variants={item} className="max-w-3xl">
             <p className="editorial-index text-xs font-semibold tracking-[0.14em] text-accent">
-              05 — БИД ХЭРХЭН АЖИЛЛАДАГ
+              06 — БИД ХЭРХЭН АЖИЛЛАДАГ
             </p>
             <h2 className="mt-4 text-balance font-display text-4xl leading-none tracking-tight sm:text-5xl lg:text-6xl">
               Event зохион байгуулах амархан байж болно.
@@ -1250,6 +1548,42 @@ export function LandingWorkbench() {
                 </p>
               </motion.article>
             ))}
+          </motion.div>
+
+          <motion.div
+            variants={item}
+            className="mt-14 rounded-[1.6rem] border border-line/70 bg-white/60 p-6 sm:p-8"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-accent">
+                Баталгаатай ажиллагаа
+              </p>
+              <p className="font-display text-lg italic tracking-tight text-foreground">
+                Санаа зовохгүй байхын баталгаа
+              </p>
+            </div>
+
+            <motion.div
+              variants={container}
+              className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line/70"
+            >
+              {guarantees.map((guarantee) => (
+                <motion.div key={guarantee.title} variants={item} className="lg:px-6 lg:first:pl-0">
+                  <span
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-soft text-sm text-accent"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
+                  <h4 className="mt-4 text-sm font-semibold tracking-tight text-foreground">
+                    {guarantee.title}
+                  </h4>
+                  <p className="mt-2 text-sm leading-7 text-muted">
+                    {guarantee.description}
+                  </p>
+                </motion.div>
+              ))}
+            </motion.div>
           </motion.div>
         </RevealSection>
 
@@ -1306,7 +1640,7 @@ export function LandingWorkbench() {
         >
           <motion.div variants={item} className="max-w-3xl">
             <p className="editorial-index text-xs font-semibold tracking-[0.14em] text-accent">
-              06 — FAQ
+              07 — FAQ
             </p>
             <h2 className="mt-4 text-balance font-display text-4xl leading-none tracking-tight sm:text-5xl lg:text-6xl">
               Түгээмэл асуултууд
@@ -1392,13 +1726,20 @@ export function LandingWorkbench() {
         </RevealSection>
 
         <footer className="border-t border-line/70 pb-8 pt-12 sm:pt-16">
-          <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr_0.75fr]">
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.7fr_0.7fr_0.7fr]">
             <div>
               <Logo />
               <p className="mt-6 max-w-sm text-sm leading-7 text-muted">
                 Улаанбаатар хотод байрлах эвент менежментийн студи. Таны онцгой
                 мөчийг санаанаас эхлээд бодит болгох хүртэл хамт байна.
               </p>
+              <Link
+                href="/partners"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors duration-300 hover:text-accent-strong"
+              >
+                Бидэнтэй vendor-ээр хамтрах
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
             <div>
               <p className="text-xs font-semibold tracking-[0.14em] text-muted">
@@ -1448,12 +1789,37 @@ export function LandingWorkbench() {
                 >
                   Бидний тухай
                 </a>
+                <Link
+                  href="/blog"
+                  className="transition-colors duration-300 hover:text-accent"
+                >
+                  Санаа
+                </Link>
                 <a
                   href="#quote"
                   className="transition-colors duration-300 hover:text-accent"
                 >
                   Холбоо барих
                 </a>
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-muted">
+                VENDOR-УУД
+              </p>
+              <div className="mt-4 flex flex-col items-start gap-3 text-sm font-semibold text-foreground">
+                <Link
+                  href="/partners"
+                  className="transition-colors duration-300 hover:text-accent"
+                >
+                  Бидэнтэй хамтрах
+                </Link>
+                <Link
+                  href="/partners#apply"
+                  className="transition-colors duration-300 hover:text-accent"
+                >
+                  Бүртгүүлэх
+                </Link>
               </div>
             </div>
           </div>
