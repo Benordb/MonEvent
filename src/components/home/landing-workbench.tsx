@@ -1860,6 +1860,12 @@ export function LandingWorkbench() {
               </p>
               <div className="mt-4 flex flex-col items-start gap-3 text-sm font-semibold text-foreground">
                 <Link
+                  href="/vendors"
+                  className="transition-colors duration-300 hover:text-accent"
+                >
+                  Vendor-уудыг үзэх
+                </Link>
+                <Link
                   href="/partners"
                   className="transition-colors duration-300 hover:text-accent"
                 >

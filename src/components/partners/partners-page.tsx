@@ -408,12 +408,20 @@ export function PartnersPage() {
         <footer className="border-t border-line/70 pb-8 pt-12 sm:pt-16">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <Logo />
-            <Link
-              href="/"
-              className="text-sm font-semibold text-foreground transition-colors duration-300 hover:text-accent"
-            >
-              Нүүр хуудас руу буцах →
-            </Link>
+            <div className="flex flex-wrap items-center gap-6">
+              <Link
+                href="/vendors"
+                className="text-sm font-semibold text-foreground transition-colors duration-300 hover:text-accent"
+              >
+                Vendor-уудыг үзэх →
+              </Link>
+              <Link
+                href="/"
+                className="text-sm font-semibold text-foreground transition-colors duration-300 hover:text-accent"
+              >
+                Нүүр хуудас руу буцах →
+              </Link>
+            </div>
           </div>
           <p className="mt-10 text-xs font-medium tracking-[0.08em] text-muted">
             © 2026 Benord House
