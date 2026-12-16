@@ -87,10 +87,49 @@ const partnerFaqs = [
 function ApplicationForm() {
   const [submitted, setSubmitted] = useState(false);
   const [category, setCategory] = useState(partnerCategories[0]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
+    setErrorMessage(null);
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      companyName: String(formData.get("companyName") ?? "").trim(),
+      phone: String(formData.get("phone") ?? "").trim(),
+      category,
+      portfolio: String(formData.get("portfolio") ?? "").trim(),
+      summary: String(formData.get("summary") ?? "").trim(),
+    };
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/partners/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as
+          | { error?: string }
+          | null;
+        setErrorMessage(
+          data?.error ?? "Хүсэлт илгээхэд алдаа гарлаа. Дахин оролдоно уу.",
+        );
+        return;
+      }
+
+      form.reset();
+      setCategory(partnerCategories[0]);
+      setSubmitted(true);
+    } catch {
+      setErrorMessage("Сүлжээний алдаа гарлаа. Дахин оролдоно уу.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -132,6 +171,7 @@ function ApplicationForm() {
           Компани / нэр
           <input
             required
+            name="companyName"
             type="text"
             placeholder="Жишээ: Aurora Decor"
             className="rounded-[1rem] border border-white/12 bg-[#0d0f13] px-4 py-3 text-white outline-none placeholder:text-white/30"
@@ -141,6 +181,7 @@ function ApplicationForm() {
           Утасны дугаар
           <input
             required
+            name="phone"
             type="tel"
             placeholder="+976 9911 2233"
             className="rounded-[1rem] border border-white/12 bg-[#0d0f13] px-4 py-3 text-white outline-none placeholder:text-white/30"
@@ -168,6 +209,7 @@ function ApplicationForm() {
         <span className="text-white/40">(заавал биш)</span>
         <input
           type="text"
+          name="portfolio"
           placeholder="instagram.com/..."
           className="rounded-[1rem] border border-white/12 bg-[#0d0f13] px-4 py-3 text-white outline-none placeholder:text-white/30"
         />
@@ -177,16 +219,22 @@ function ApplicationForm() {
         Товч танилцуулга
         <textarea
           rows={3}
+          name="summary"
           placeholder="Танай үйлчилгээ, туршлагын талаар товч бичнэ үү."
           className="rounded-[1rem] border border-white/12 bg-[#0d0f13] px-4 py-3 text-white outline-none placeholder:text-white/30"
         />
       </label>
 
+      {errorMessage ? (
+        <p className="text-sm text-red-400">{errorMessage}</p>
+      ) : null}
+
       <button
         type="submit"
-        className="mt-2 inline-flex items-center justify-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
+        disabled={isSubmitting}
+        className="mt-2 inline-flex items-center justify-center gap-3 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
       >
-        Хүсэлт илгээх
+        {isSubmitting ? "Илгээж байна..." : "Хүсэлт илгээх"}
       </button>
     </form>
   );

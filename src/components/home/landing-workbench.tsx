@@ -888,6 +888,8 @@ function InquiryControls({ initialEventType }: { initialEventType?: string }) {
   });
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const currentQuestion = consultationQuestions[step];
   const isPhoneStep = step === consultationQuestions.length;
@@ -916,10 +918,35 @@ function InquiryControls({ initialEventType }: { initialEventType?: string }) {
     });
   }
 
-  function goNext() {
+  async function goNext() {
     if (isPhoneStep) {
       if (!phone.trim()) return;
-      setSubmitted(true);
+
+      setSubmitError(null);
+      setIsSubmitting(true);
+      try {
+        const response = await fetch("/api/inquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ answers, phone }),
+        });
+
+        if (!response.ok) {
+          const data = (await response.json().catch(() => null)) as
+            | { error?: string }
+            | null;
+          setSubmitError(
+            data?.error ?? "Хүсэлт илгээхэд алдаа гарлаа. Дахин оролдоно уу.",
+          );
+          return;
+        }
+
+        setSubmitted(true);
+      } catch {
+        setSubmitError("Сүлжээний алдаа гарлаа. Дахин оролдоно уу.");
+      } finally {
+        setIsSubmitting(false);
+      }
       return;
     }
 
@@ -1142,6 +1169,9 @@ function InquiryControls({ initialEventType }: { initialEventType?: string }) {
               placeholder="+976 9911 2233"
               className="mt-5 w-full rounded-[1.1rem] border border-white/12 bg-[#0d0f13] px-4 py-4 text-base text-white outline-none placeholder:text-white/30"
             />
+            {submitError ? (
+              <p className="mt-3 text-sm text-red-400">{submitError}</p>
+            ) : null}
           </motion.div>
         )}
 
@@ -1158,10 +1188,11 @@ function InquiryControls({ initialEventType }: { initialEventType?: string }) {
           <motion.button
             type="button"
             onClick={goNext}
+            disabled={isPhoneStep && isSubmitting}
             whileTap={{ scale: 0.98 }}
-            className="rounded-full bg-accent px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong"
+            className="rounded-full bg-accent px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isPhoneStep ? "Илгээх" : "Дараах"}
+            {isPhoneStep ? (isSubmitting ? "Илгээж байна..." : "Илгээх") : "Дараах"}
           </motion.button>
         </div>
       </div>
